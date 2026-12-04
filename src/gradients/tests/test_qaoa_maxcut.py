@@ -17,6 +17,7 @@ from gradients.hadamard_test.reversed_hadamard import (
     reversed_hadamard_test_gradient_grouped,
 )
 from gradients.psr.advanced import parameter_shift_gradient
+from gradients.tests.plot_style import apply_article_style
 from gradients.utils.utils import (
     GateInstruction,
     GeneratorBuilder,
@@ -31,7 +32,7 @@ from gradients.utils.utils import (
 EDGES = [(0, 1), (0, 2), (1, 2), (1, 3), (2, 4), (3, 4)]
 NUM_NODES = 5
 DEPTH = 2
-PARAMETERS = [0.5] * (2 * DEPTH)
+PARAMETERS = [1.0] * (2 * DEPTH)
 REPETITIONS = 100
 TRAINING_STEPS = 8
 LEARNING_RATE = 0.05
@@ -399,8 +400,9 @@ def qaoa_budget_training_plot(
         xaxis_title="Distinct circuit executions",
         yaxis_title="Loss",
     )
+    apply_article_style(figure, height=700)
     if output_path is not None:
-        figure.write_html(output_path)
+        figure.write_html(output_path, config={"responsive": True})
     return figure
 
 
@@ -482,13 +484,13 @@ def qaoa_training_plot(
         )
     figure.update_layout(
         title="QAOA Max-Cut training cost",
-        height=800,
         xaxis2_title="Optimization step",
         yaxis_title="Expected cost",
         yaxis2_title="Cost difference",
     )
+    apply_article_style(figure, height=900)
     if output_path is not None:
-        figure.write_html(output_path)
+        figure.write_html(output_path, config={"responsive": True})
     return figure
 
 
